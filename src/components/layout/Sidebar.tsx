@@ -111,7 +111,7 @@ export function Sidebar() {
             <Link href="/terms" className="hover:text-zinc-400 transition-colors">Podmínky</Link>
             <Link href="/help" className="hover:text-zinc-400 transition-colors">Centrum nápovědy</Link>
           </div>
-          <p className="mt-4 opacity-50 uppercase tracking-widest font-black">© 2024 3Play</p>
+          <p className="mt-4 opacity-50 uppercase tracking-widest font-black">© 2026 3Play</p>
         </div>
       </div>
     </aside>
