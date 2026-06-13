@@ -112,6 +112,7 @@ export default async function HomePage() {
   const totalHighlights = [data.newlyAdded.length, data.trending.length, data.topRated.length]
     .filter(Boolean)
     .length;
+  const hasLibraryContent = totalTitles > 0 || spotlightScenes.length > 0 || data.featured.length > 0;
 
   return (
     <MainLayout>
@@ -119,8 +120,38 @@ export default async function HomePage() {
         {/* Banner Section */}
         {data.hasHighlights ? (
           <AIHighlightBanner />
-        ) : (
+        ) : data.featured.length > 0 ? (
           <HeroBanner items={data.featured} />
+        ) : (
+          <div className="relative overflow-hidden border-b border-white/5 bg-black px-4 pb-16 pt-24 sm:px-6 lg:px-8 xl:px-12">
+            <div className="absolute inset-0 bg-[radial-gradient(circle_at_top,rgba(220,38,38,0.18),transparent_32%),linear-gradient(180deg,#090909,#000000)]" />
+            <div className="relative mx-auto max-w-[1920px]">
+              <div className="red-cinema-panel max-w-4xl rounded-[36px] p-8 sm:p-10 lg:p-12">
+                <Logo className="scale-110 origin-left" />
+                <p className="mt-6 text-[11px] font-bold uppercase tracking-[0.36em] text-red-400">Library Setup</p>
+                <h1 className="mt-3 text-4xl font-black tracking-tight text-white sm:text-5xl">
+                  Your homepage is ready for uploaded movies and series.
+                </h1>
+                <p className="mt-4 max-w-2xl text-base leading-7 text-zinc-300">
+                  Publish content to unlock hero banners, movie scenes, trending rows, and richer recommendations across the app.
+                </p>
+                <div className="mt-8 flex flex-wrap gap-3">
+                  <Link
+                    href="/browse"
+                    className="inline-flex h-12 items-center rounded-xl border border-red-500/60 bg-gradient-to-r from-red-700 via-red-600 to-red-500 px-5 text-sm font-semibold text-white shadow-[0_12px_32px_rgba(220,38,38,0.28)] transition hover:-translate-y-0.5"
+                  >
+                    Browse Library
+                  </Link>
+                  <Link
+                    href="/status"
+                    className="inline-flex h-12 items-center rounded-xl border border-white/10 bg-black/50 px-5 text-sm font-semibold text-zinc-100 transition hover:border-red-500/50 hover:bg-zinc-950"
+                  >
+                    Check System Status
+                  </Link>
+                </div>
+              </div>
+            </div>
+          </div>
         )}
 
         <div className={data.hasHighlights ? 'px-4 sm:px-6 lg:px-8 xl:px-12' : 'relative z-10 -mt-28 px-4 sm:px-6 lg:px-8 xl:px-12'} suppressHydrationWarning>
@@ -172,35 +203,45 @@ export default async function HomePage() {
               </div>
 
               <div className="grid gap-4 sm:grid-cols-2" suppressHydrationWarning>
-                {spotlightScenes.map((item, index) => (
-                  <Link
-                    key={`${item.id}-${index}`}
-                    href={`/${'seasons' in item ? 'series' : 'movies'}/${item.slug}`}
-                    className={index === 0 ? 'group relative min-h-[280px] overflow-hidden rounded-[28px] border border-red-500/20 sm:col-span-2' : 'group relative min-h-[220px] overflow-hidden rounded-[24px] border border-white/10'}
-                    suppressHydrationWarning
-                  >
-                    {(item.backdropUrl || item.posterUrl) ? (
-                      <Image
-                        src={item.backdropUrl || item.posterUrl || ''}
-                        alt={item.title}
-                        fill
-                        className="object-cover transition duration-700 group-hover:scale-105"
-                        sizes="(max-width: 1024px) 100vw, 50vw"
-                      />
-                    ) : (
-                      <div className="absolute inset-0 bg-zinc-900" />
-                    )}
-                    <div className="absolute inset-0 bg-gradient-to-t from-black via-black/50 to-transparent" />
-                    <div className="absolute left-0 right-0 top-0 h-28 bg-gradient-to-b from-red-900/25 to-transparent" />
-                    <div className="absolute inset-x-0 bottom-0 p-5">
-                      <p className="text-[10px] font-bold uppercase tracking-[0.32em] text-red-400">
-                        {index === 0 ? 'Main Scene' : 'Home Scene'}
-                      </p>
-                      <h3 className="mt-2 text-xl font-black text-white">{item.title}</h3>
-                      <p className="mt-2 line-clamp-2 max-w-lg text-sm text-zinc-300">{item.description}</p>
-                    </div>
-                  </Link>
-                ))}
+                {spotlightScenes.length > 0 ? (
+                  spotlightScenes.map((item, index) => (
+                    <Link
+                      key={`${item.id}-${index}`}
+                      href={`/${'seasons' in item ? 'series' : 'movies'}/${item.slug}`}
+                      className={index === 0 ? 'group relative min-h-[280px] overflow-hidden rounded-[28px] border border-red-500/20 sm:col-span-2' : 'group relative min-h-[220px] overflow-hidden rounded-[24px] border border-white/10'}
+                      suppressHydrationWarning
+                    >
+                      {(item.backdropUrl || item.posterUrl) ? (
+                        <Image
+                          src={item.backdropUrl || item.posterUrl || ''}
+                          alt={item.title}
+                          fill
+                          className="object-cover transition duration-700 group-hover:scale-105"
+                          sizes="(max-width: 1024px) 100vw, 50vw"
+                        />
+                      ) : (
+                        <div className="absolute inset-0 bg-zinc-900" />
+                      )}
+                      <div className="absolute inset-0 bg-gradient-to-t from-black via-black/50 to-transparent" />
+                      <div className="absolute left-0 right-0 top-0 h-28 bg-gradient-to-b from-red-900/25 to-transparent" />
+                      <div className="absolute inset-x-0 bottom-0 p-5">
+                        <p className="text-[10px] font-bold uppercase tracking-[0.32em] text-red-400">
+                          {index === 0 ? 'Main Scene' : 'Home Scene'}
+                        </p>
+                        <h3 className="mt-2 text-xl font-black text-white">{item.title}</h3>
+                        <p className="mt-2 line-clamp-2 max-w-lg text-sm text-zinc-300">{item.description}</p>
+                      </div>
+                    </Link>
+                  ))
+                ) : (
+                  <div className="red-cinema-card rounded-[28px] p-6 sm:col-span-2">
+                    <p className="text-[11px] font-bold uppercase tracking-[0.32em] text-red-400">No Scenes Yet</p>
+                    <h3 className="mt-3 text-2xl font-black text-white">Published movie scenes will appear here automatically.</h3>
+                    <p className="mt-3 max-w-2xl text-sm leading-7 text-zinc-400">
+                      Once published content is available, this section will spotlight large backdrop art and make the homepage feel fully cinematic.
+                    </p>
+                  </div>
+                )}
               </div>
             </div>
           </section>
@@ -208,6 +249,14 @@ export default async function HomePage() {
 
         {/* Content Rows */}
         <div className="space-y-6 px-4 pb-12 sm:px-6 lg:px-8 xl:px-12" suppressHydrationWarning>
+          {!hasLibraryContent ? (
+            <section className="red-cinema-card rounded-[28px] p-8 text-center">
+              <h2 className="text-2xl font-black text-white">No published titles yet</h2>
+              <p className="mx-auto mt-3 max-w-2xl text-sm leading-7 text-zinc-400">
+                The app is working, but the homepage collections stay empty until movies or series are published in the library.
+              </p>
+            </section>
+          ) : null}
           <ContentRow
             title="Newly Added"
             items={data.newlyAdded}

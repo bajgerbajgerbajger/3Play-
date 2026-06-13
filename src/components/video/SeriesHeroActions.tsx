@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { useSession } from 'next-auth/react';
 import { useRouter } from 'next/navigation';
 import { Plus, Share } from 'lucide-react';
@@ -16,6 +16,26 @@ export function SeriesHeroActions({ seriesId, slug }: SeriesHeroActionsProps) {
   const { data: session } = useSession();
   const router = useRouter();
   const [inWatchlist, setInWatchlist] = useState(false);
+
+  useEffect(() => {
+    if (!session?.user) {
+      setInWatchlist(false);
+      return;
+    }
+
+    const syncWatchlistState = async () => {
+      try {
+        const res = await fetch(`/api/watchlist?contentId=${encodeURIComponent(seriesId)}&type=series`);
+        if (!res.ok) return;
+        const json = await res.json();
+        setInWatchlist(Boolean(json.inWatchlist));
+      } catch {
+        // Initial watchlist sync failure is non-critical
+      }
+    };
+
+    syncWatchlistState();
+  }, [seriesId, session?.user]);
 
   const handleToggleWatchlist = async () => {
     const callbackUrl = `/series/${slug}`;

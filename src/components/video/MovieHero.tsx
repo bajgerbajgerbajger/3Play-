@@ -27,6 +27,26 @@ export function MovieHero({ movie }: MovieHeroProps) {
   const videoRef = useRef<HTMLVideoElement>(null);
   const blinkOverlayRef = useRef<HTMLDivElement>(null);
 
+  useEffect(() => {
+    if (!session?.user) {
+      setInWatchlist(false);
+      return;
+    }
+
+    const syncWatchlistState = async () => {
+      try {
+        const res = await fetch(`/api/watchlist?contentId=${encodeURIComponent(movie.id)}&type=movie`);
+        if (!res.ok) return;
+        const json = await res.json();
+        setInWatchlist(Boolean(json.inWatchlist));
+      } catch {
+        // Initial watchlist sync failure is non-critical
+      }
+    };
+
+    syncWatchlistState();
+  }, [movie.id, session?.user]);
+
   const handleLoadedMetadata = async () => {
     setIsLoading(false);
     

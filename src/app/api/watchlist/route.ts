@@ -17,10 +17,27 @@ async function getCurrentUser() {
   return db.user.findUnique({ where: { email: email! } });
 }
 
-export async function GET() {
+export async function GET(req: NextRequest) {
   try {
     const user = await getCurrentUser();
     if (!user) return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
+
+    const { searchParams } = new URL(req.url);
+    const contentId = searchParams.get('contentId');
+    const type = searchParams.get('type');
+
+    if (contentId && (type === 'movie' || type === 'series')) {
+      const existing =
+        type === 'movie'
+          ? await db.watchlist.findUnique({
+              where: { userId_movieId: { userId: user.id, movieId: contentId } },
+            })
+          : await db.watchlist.findUnique({
+              where: { userId_seriesId: { userId: user.id, seriesId: contentId } },
+            });
+
+      return NextResponse.json({ inWatchlist: Boolean(existing) });
+    }
 
     const items = await db.watchlist.findMany({
       where: { userId: user.id },

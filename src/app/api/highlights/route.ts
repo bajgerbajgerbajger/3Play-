@@ -11,6 +11,8 @@ type FormattedHighlight = {
   endTime: number;
   videoUrl: string;
   backdropUrl: string | null;
+  watchHref: string;
+  detailsHref: string;
 };
 
 export async function GET() {
@@ -21,6 +23,7 @@ export async function GET() {
       include: {
         movie: {
           select: {
+            slug: true,
             title: true,
             videoUrl: true,
             backdropUrl: true,
@@ -32,6 +35,7 @@ export async function GET() {
               include: {
                 series: {
                   select: {
+                    slug: true,
                     title: true,
                     backdropUrl: true,
                   }
@@ -51,6 +55,17 @@ export async function GET() {
         if (!videoUrl) return null;
 
         const backdropUrl = h.movie?.backdropUrl ?? h.episode?.season.series.backdropUrl ?? null;
+        const watchHref = h.movie
+          ? `/watch/${h.movie.slug}`
+          : h.episode
+            ? `/watch/${h.episode.season.series.slug}/${h.episode.id}`
+            : null;
+        const detailsHref = h.movie
+          ? `/movies/${h.movie.slug}`
+          : h.episode
+            ? `/series/${h.episode.season.series.slug}`
+            : null;
+        if (!watchHref || !detailsHref) return null;
 
         return {
           id: h.id,
@@ -60,6 +75,8 @@ export async function GET() {
           endTime: h.endTime,
           videoUrl,
           backdropUrl,
+          watchHref,
+          detailsHref,
         };
       })
       .filter((h): h is FormattedHighlight => h !== null);

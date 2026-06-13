@@ -15,6 +15,8 @@ interface Highlight {
   endTime: number;
   videoUrl: string;
   backdropUrl: string;
+  watchHref: string;
+  detailsHref: string;
 }
 
 export function AIHighlightBanner() {
@@ -116,7 +118,7 @@ export function AIHighlightBanner() {
       {/* Content */}
       <div className="relative h-full flex flex-col justify-center z-20 px-4 sm:px-6 lg:px-12" suppressHydrationWarning>
         <div className="red-cinema-panel max-w-3xl rounded-[32px] p-6 sm:p-8 lg:p-10 space-y-6" suppressHydrationWarning>
-          <div className="flex items-center gap-2" suppressHydrationWarning>
+          <div className="space-y-3" suppressHydrationWarning>
             <h1 className="text-4xl sm:text-6xl font-black text-white tracking-tighter drop-shadow-2xl">
               {current.title}
             </h1>
@@ -126,20 +128,22 @@ export function AIHighlightBanner() {
           </div>
 
           <div className="flex items-center gap-4">
-            <Link href={`/watch/${current.id}`}>
+            <Link href={current.watchHref}>
               <Button size="lg" className="h-14 px-8 flex items-center gap-3">
                 <Play className="w-6 h-6 fill-current" />
                 Watch Full Movie
               </Button>
             </Link>
-            <Button 
-              size="lg" 
-              variant="outline" 
-              className="h-14 flex items-center gap-3"
-            >
-              <Info className="w-6 h-6" />
-              More Info
-            </Button>
+            <Link href={current.detailsHref}>
+              <Button
+                size="lg"
+                variant="outline"
+                className="h-14 flex items-center gap-3"
+              >
+                <Info className="w-6 h-6" />
+                More Info
+              </Button>
+            </Link>
           </div>
         </div>
       </div>
