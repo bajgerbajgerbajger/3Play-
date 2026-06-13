@@ -195,7 +195,7 @@ export function VideoCard({
     return (
       <div
         className={cn(
-          'group relative aspect-video bg-zinc-900 border border-zinc-800 overflow-hidden transition-all duration-500 hover:border-red-600/50 hover:shadow-[0_0_20px_rgba(220,38,38,0.15)]',
+          'group relative aspect-video overflow-hidden rounded-[28px] border border-white/8 bg-zinc-900 transition-all duration-500 hover:border-red-600/50 hover:shadow-[0_0_24px_rgba(220,38,38,0.16)]',
           className
         )}
         onMouseEnter={handleMouseEnter}
@@ -214,11 +214,11 @@ export function VideoCard({
           />
           
           {/* Infrastructure Overlay */}
-          <div className="absolute inset-0 p-4 flex flex-col justify-end opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+          <div className="absolute inset-0 flex flex-col justify-end p-5 opacity-0 transition-opacity duration-300 group-hover:opacity-100">
             <div className="space-y-1">
               <div className="flex items-center gap-2">
-                <span className="text-[10px] font-bold text-red-600 uppercase tracking-widest bg-red-600/10 px-2 py-0.5 border border-red-600/20">
-                  {isSeries ? 'Series Node' : 'Media Asset'}
+                <span className="border border-red-600/20 bg-red-600/10 px-2 py-0.5 text-[10px] font-bold uppercase tracking-widest text-red-300">
+                  {isSeries ? 'Series Scene' : 'Movie Scene'}
                 </span>
               </div>
               <h3 className="text-sm font-black text-white uppercase tracking-tight truncate">
@@ -240,10 +240,10 @@ export function VideoCard({
   }
 
   return (
-    <Link
+      <Link
       href={href}
       className={cn(
-        'group/card block relative rounded-xl overflow-hidden bg-zinc-900 transition-all duration-500 z-0 origin-center',
+          'group/card block relative z-0 origin-center overflow-hidden rounded-[26px] bg-zinc-900 transition-all duration-500',
         'hover:scale-[1.15] hover:z-50 hover:shadow-[0_20px_50px_rgba(0,0,0,0.7)]',
         variant === 'portrait' ? 'aspect-[2/3]' : 'aspect-video',
         className
@@ -303,7 +303,7 @@ export function VideoCard({
         )}
         
         {/* Overlay Gradient for static state */}
-        <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent opacity-60 group-hover/card:opacity-0 transition-opacity" suppressHydrationWarning />
+        <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent opacity-70 transition-opacity group-hover/card:opacity-0" suppressHydrationWarning />
       </div>
 
       {/* Hover Preview Overlay */}
@@ -341,7 +341,7 @@ export function VideoCard({
       >
         <div className="flex items-center gap-2 mb-3" suppressHydrationWarning>
           <button
-            className="w-10 h-10 rounded-full bg-red-600 flex items-center justify-center hover:bg-red-500 hover:scale-110 transition-all shadow-lg"
+            className="flex h-10 w-10 items-center justify-center rounded-full bg-red-600 hover:scale-110 hover:bg-red-500 transition-all shadow-lg"
             aria-label="Play"
             title="Play"
             onClick={handlePlay}
@@ -349,7 +349,7 @@ export function VideoCard({
             <Play className="w-5 h-5 text-white ml-0.5 fill-current" />
           </button>
           <button
-            className="w-10 h-10 rounded-full bg-zinc-800/80 border border-zinc-700 flex items-center justify-center hover:bg-zinc-700 transition-all shadow-lg"
+            className="flex h-10 w-10 items-center justify-center rounded-full border border-zinc-700 bg-zinc-800/80 hover:bg-zinc-700 transition-all shadow-lg"
             aria-label="Add to watchlist"
             title="Add to watchlist"
             onClick={handleToggleWatchlist}

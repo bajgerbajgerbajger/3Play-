@@ -1,8 +1,11 @@
 import { MainLayout } from '@/components/layout/MainLayout';
+import { Logo } from '@/components/ui/Logo';
 import { HeroBanner } from '@/components/video/HeroBanner';
 import { AIHighlightBanner } from '@/components/video/AIHighlightBanner';
 import { ContentRow } from '@/components/video/ContentRow';
 import { db } from '@/lib/db';
+import Image from 'next/image';
+import Link from 'next/link';
 
 async function getHomePageData() {
   try {
@@ -104,6 +107,12 @@ export default async function HomePage() {
     );
   }
 
+  const spotlightScenes = [...data.featured, ...data.newlyAdded].slice(0, 4);
+  const totalTitles = data.popularMovies.length + data.popularSeries.length;
+  const totalHighlights = [data.newlyAdded.length, data.trending.length, data.topRated.length]
+    .filter(Boolean)
+    .length;
+
   return (
     <MainLayout>
       <div className="pb-8 space-y-12" suppressHydrationWarning>
@@ -114,8 +123,91 @@ export default async function HomePage() {
           <HeroBanner items={data.featured} />
         )}
 
+        <div className={data.hasHighlights ? 'px-4 sm:px-6 lg:px-8 xl:px-12' : 'relative z-10 -mt-28 px-4 sm:px-6 lg:px-8 xl:px-12'} suppressHydrationWarning>
+          <section className="red-cinema-panel relative overflow-hidden rounded-[32px] p-6 sm:p-8 lg:p-10" suppressHydrationWarning>
+            <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-red-500/70 to-transparent" />
+            <div className="grid gap-8 xl:grid-cols-[1.2fr_0.8fr]" suppressHydrationWarning>
+              <div className="space-y-6" suppressHydrationWarning>
+                <Logo className="scale-110 origin-left" />
+                <div className="space-y-4" suppressHydrationWarning>
+                  <p className="text-[11px] font-bold uppercase tracking-[0.36em] text-red-400">Fresh Red Black Experience</p>
+                  <h2 className="max-w-3xl text-3xl font-black tracking-tight text-white sm:text-4xl xl:text-5xl">
+                    Watch uploaded movies in a sharper red-and-black streaming layout.
+                  </h2>
+                  <p className="max-w-2xl text-sm leading-7 text-zinc-300 sm:text-base">
+                    The home screen now focuses on your movie scenes, stronger branding, clearer buttons, and fast access to browsing, streaming, and watchlist actions.
+                  </p>
+                </div>
+                <div className="flex flex-wrap gap-3" suppressHydrationWarning>
+                  <Link
+                    href="/movies"
+                    className="inline-flex h-12 items-center rounded-xl border border-red-500/60 bg-gradient-to-r from-red-700 via-red-600 to-red-500 px-5 text-sm font-semibold text-white shadow-[0_12px_32px_rgba(220,38,38,0.28)] transition hover:-translate-y-0.5"
+                  >
+                    Explore Movies
+                  </Link>
+                  <Link
+                    href="/browse"
+                    className="inline-flex h-12 items-center rounded-xl border border-white/10 bg-black/50 px-5 text-sm font-semibold text-zinc-100 transition hover:border-red-500/50 hover:bg-zinc-950"
+                  >
+                    Browse Library
+                  </Link>
+                </div>
+                <div className="grid gap-3 sm:grid-cols-3" suppressHydrationWarning>
+                  <div className="red-cinema-card rounded-2xl p-4">
+                    <p className="text-[11px] uppercase tracking-[0.28em] text-zinc-500">Library</p>
+                    <p className="mt-2 text-3xl font-black text-white">{totalTitles}</p>
+                    <p className="mt-1 text-sm text-zinc-400">Featured movies and series ready on home.</p>
+                  </div>
+                  <div className="red-cinema-card rounded-2xl p-4">
+                    <p className="text-[11px] uppercase tracking-[0.28em] text-zinc-500">Scenes</p>
+                    <p className="mt-2 text-3xl font-black text-white">{spotlightScenes.length}</p>
+                    <p className="mt-1 text-sm text-zinc-400">Large visual panels from uploaded content.</p>
+                  </div>
+                  <div className="red-cinema-card rounded-2xl p-4">
+                    <p className="text-[11px] uppercase tracking-[0.28em] text-zinc-500">Rows Live</p>
+                    <p className="mt-2 text-3xl font-black text-white">{totalHighlights}</p>
+                    <p className="mt-1 text-sm text-zinc-400">Freshly organized homepage collections.</p>
+                  </div>
+                </div>
+              </div>
+
+              <div className="grid gap-4 sm:grid-cols-2" suppressHydrationWarning>
+                {spotlightScenes.map((item, index) => (
+                  <Link
+                    key={`${item.id}-${index}`}
+                    href={`/${'seasons' in item ? 'series' : 'movies'}/${item.slug}`}
+                    className={index === 0 ? 'group relative min-h-[280px] overflow-hidden rounded-[28px] border border-red-500/20 sm:col-span-2' : 'group relative min-h-[220px] overflow-hidden rounded-[24px] border border-white/10'}
+                    suppressHydrationWarning
+                  >
+                    {(item.backdropUrl || item.posterUrl) ? (
+                      <Image
+                        src={item.backdropUrl || item.posterUrl || ''}
+                        alt={item.title}
+                        fill
+                        className="object-cover transition duration-700 group-hover:scale-105"
+                        sizes="(max-width: 1024px) 100vw, 50vw"
+                      />
+                    ) : (
+                      <div className="absolute inset-0 bg-zinc-900" />
+                    )}
+                    <div className="absolute inset-0 bg-gradient-to-t from-black via-black/50 to-transparent" />
+                    <div className="absolute left-0 right-0 top-0 h-28 bg-gradient-to-b from-red-900/25 to-transparent" />
+                    <div className="absolute inset-x-0 bottom-0 p-5">
+                      <p className="text-[10px] font-bold uppercase tracking-[0.32em] text-red-400">
+                        {index === 0 ? 'Main Scene' : 'Home Scene'}
+                      </p>
+                      <h3 className="mt-2 text-xl font-black text-white">{item.title}</h3>
+                      <p className="mt-2 line-clamp-2 max-w-lg text-sm text-zinc-300">{item.description}</p>
+                    </div>
+                  </Link>
+                ))}
+              </div>
+            </div>
+          </section>
+        </div>
+
         {/* Content Rows */}
-        <div className={data.hasHighlights ? "px-4 sm:px-6 lg:px-8 xl:px-12 space-y-12 pb-12" : "-mt-16 relative z-10 space-y-6 pb-12"} suppressHydrationWarning>
+        <div className="space-y-6 px-4 pb-12 sm:px-6 lg:px-8 xl:px-12" suppressHydrationWarning>
           <ContentRow
             title="Newly Added"
             items={data.newlyAdded}

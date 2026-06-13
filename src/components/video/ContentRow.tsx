@@ -27,18 +27,21 @@ export function ContentRow({ title, items, variant = 'default', showProgress }: 
   if (!items.length) return null;
 
   return (
-    <div className="relative group py-12 z-0 hover:z-10 overflow-visible border-t border-zinc-900/50 first:border-t-0" suppressHydrationWarning>
-      <div className="flex items-center justify-between mb-8 px-4 sm:px-6 lg:px-8" suppressHydrationWarning>
+    <div className="relative group z-0 overflow-visible py-10 first:border-t-0 hover:z-10" suppressHydrationWarning>
+      <div className="mb-6 flex items-center justify-between px-4 sm:px-6 lg:px-8" suppressHydrationWarning>
         <div className="flex items-center gap-4">
-          <div className="h-8 w-1 bg-red-600 shadow-[0_0_15px_rgba(220,38,38,0.5)]" />
-          <h2 className="text-2xl font-black text-white tracking-tighter uppercase italic">{title}</h2>
+          <div className="h-9 w-1.5 rounded-full bg-red-600 shadow-[0_0_15px_rgba(220,38,38,0.5)]" />
+          <div>
+            <p className="text-[10px] font-bold uppercase tracking-[0.3em] text-red-400">Home Collection</p>
+            <h2 className="text-2xl font-black uppercase tracking-tight text-white">{title}</h2>
+          </div>
         </div>
-        <div className="flex items-center gap-6">
-          <span className="hidden sm:block text-[10px] font-mono text-zinc-600 tracking-widest uppercase animate-pulse">
-            Data Stream: Active
+        <div className="flex items-center gap-4">
+          <span className="hidden sm:block text-[10px] font-mono uppercase tracking-widest text-zinc-600">
+            Stream Ready
           </span>
-          <Button variant="outline" className="text-zinc-400 hover:text-red-500 text-[10px] font-black uppercase tracking-[0.2em] h-8 px-4 border-zinc-800 rounded-none bg-transparent hover:bg-zinc-900 transition-all">
-            Open Archive
+          <Button variant="outline" className="h-9 px-4 text-[10px] font-black uppercase tracking-[0.2em] text-zinc-200">
+            View All
           </Button>
         </div>
       </div>
@@ -47,9 +50,9 @@ export function ContentRow({ title, items, variant = 'default', showProgress }: 
         {/* Left Arrow */}
         <button
           onClick={() => scroll('left')}
-          className="absolute left-0 top-0 bottom-0 z-20 w-16 bg-gradient-to-r from-black via-black/80 to-transparent text-white opacity-0 group-hover:opacity-100 transition-all hover:w-24 flex items-center justify-center border-l border-red-600/0 hover:border-red-600/30 group/arrow"
+          className="group/arrow absolute bottom-0 left-0 top-0 z-20 flex w-16 items-center justify-center bg-gradient-to-r from-black via-black/85 to-transparent text-white opacity-0 transition-all hover:w-24 group-hover:opacity-100"
         >
-          <div className="h-12 w-12 flex items-center justify-center bg-black/50 border border-zinc-800 group-hover/arrow:border-red-600/50 transition-colors">
+          <div className="flex h-12 w-12 items-center justify-center rounded-full border border-zinc-800 bg-black/60 transition-colors group-hover/arrow:border-red-600/50">
             <ChevronLeft className="h-6 w-6 group-hover/arrow:scale-110 transition-transform" />
           </div>
         </button>
@@ -57,7 +60,7 @@ export function ContentRow({ title, items, variant = 'default', showProgress }: 
         {/* Scroll Container */}
         <div
           ref={scrollContainerRef}
-          className="flex gap-6 sm:gap-8 overflow-x-auto py-8 -my-8 [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden"
+          className="flex gap-5 overflow-x-auto py-8 -my-8 [scrollbar-width:none] [-ms-overflow-style:none] sm:gap-7 [&::-webkit-scrollbar]:hidden"
           suppressHydrationWarning
         >
           {items.map((item, index) => (
@@ -83,9 +86,9 @@ export function ContentRow({ title, items, variant = 'default', showProgress }: 
         {/* Right Arrow */}
         <button
           onClick={() => scroll('right')}
-          className="absolute right-0 top-0 bottom-0 z-20 w-16 bg-gradient-to-l from-black via-black/80 to-transparent text-white opacity-0 group-hover:opacity-100 transition-all hover:w-24 flex items-center justify-center border-r border-red-600/0 hover:border-red-600/30 group/arrow"
+          className="group/arrow absolute bottom-0 right-0 top-0 z-20 flex w-16 items-center justify-center bg-gradient-to-l from-black via-black/85 to-transparent text-white opacity-0 transition-all hover:w-24 group-hover:opacity-100"
         >
-          <div className="h-12 w-12 flex items-center justify-center bg-black/50 border border-zinc-800 group-hover/arrow:border-red-600/50 transition-colors">
+          <div className="flex h-12 w-12 items-center justify-center rounded-full border border-zinc-800 bg-black/60 transition-colors group-hover/arrow:border-red-600/50">
             <ChevronRight className="h-6 w-6 group-hover/arrow:scale-110 transition-transform" />
           </div>
         </button>

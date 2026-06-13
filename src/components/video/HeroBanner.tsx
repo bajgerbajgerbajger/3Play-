@@ -53,11 +53,12 @@ export function HeroBanner({ items }: HeroBannerProps) {
   };
 
   return (
-    <div className="relative h-[85vh] w-full bg-black overflow-hidden border-b border-zinc-800">
+    <div className="relative h-[88vh] min-h-[720px] w-full overflow-hidden border-b border-white/5 bg-black">
       {/* Background with Grid/Scanlines */}
       <div className="absolute inset-0 z-0">
-        <div className="absolute inset-0 bg-[linear-gradient(rgba(18,16,16,0)_50%,rgba(0,0,0,0.2)_50%),linear-gradient(90deg,rgba(255,0,0,0.05),rgba(0,255,0,0.02),rgba(0,0,255,0.05))] bg-[length:100%_4px,3px_100%] opacity-30 z-10 pointer-events-none" />
-        <div className="absolute inset-0 bg-[url('/grid.svg')] bg-repeat opacity-10" />
+        <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_right,rgba(220,38,38,0.3),transparent_30%),linear-gradient(180deg,rgba(0,0,0,0.2),rgba(0,0,0,0.75))]" />
+        <div className="absolute inset-0 bg-[linear-gradient(rgba(18,16,16,0)_50%,rgba(0,0,0,0.2)_50%),linear-gradient(90deg,rgba(255,0,0,0.05),rgba(255,255,255,0.015),rgba(255,0,0,0.05))] bg-[length:100%_4px,3px_100%] opacity-30 z-10 pointer-events-none" />
+        <div className="absolute inset-0 bg-[url('/grid.svg')] bg-repeat opacity-[0.06]" />
         
         {items[currentIndex] && (
           <Image
@@ -66,62 +67,69 @@ export function HeroBanner({ items }: HeroBannerProps) {
             fill
             className={cn(
               "object-cover transition-all duration-1000",
-              isLoading ? "opacity-0 scale-110" : "opacity-40 scale-100"
+              isLoading ? "opacity-0 scale-110" : "opacity-60 scale-100"
             )}
             priority
             onLoad={() => setIsLoading(false)}
           />
         )}
-        <div className="absolute inset-0 bg-gradient-to-t from-black via-transparent to-transparent" />
-        <div className="absolute inset-0 bg-gradient-to-r from-black via-black/20 to-transparent" />
+        <div className="absolute inset-0 bg-gradient-to-t from-black via-black/35 to-transparent" />
+        <div className="absolute inset-0 bg-gradient-to-r from-black via-black/45 to-transparent" />
       </div>
 
       {/* Infrastructure UI Overlay */}
       <div className="absolute inset-0 z-20 flex flex-col justify-center px-4 sm:px-8 lg:px-16">
-        <div className="max-w-3xl space-y-6">
+        <div className="red-cinema-panel max-w-3xl rounded-[32px] p-6 sm:p-8 lg:p-10">
           <div className="flex items-center gap-3 animate-in fade-in slide-in-from-left duration-700">
-            <div className="h-[2px] w-12 bg-red-600 shadow-[0_0_10px_rgba(220,38,38,0.8)]" />
-            <span className="text-xs font-mono font-bold text-red-600 uppercase tracking-[0.3em]">
-              System Active // Node {currentIndex + 1}
+            <div className="h-[2px] w-12 bg-red-500 shadow-[0_0_10px_rgba(220,38,38,0.8)]" />
+            <span className="text-xs font-mono font-bold uppercase tracking-[0.3em] text-red-400">
+              Featured Premiere // Slot {currentIndex + 1}
             </span>
           </div>
 
-          <h1 className="text-5xl md:text-7xl font-black text-white uppercase tracking-tighter leading-[0.9] animate-in fade-in slide-in-from-left duration-1000 delay-100">
+          <h1 className="text-5xl font-black uppercase leading-[0.9] tracking-tighter text-white animate-in fade-in slide-in-from-left duration-1000 delay-100 md:text-7xl">
             {items[currentIndex]?.title}
           </h1>
 
-          <p className="text-lg text-zinc-400 font-medium max-w-xl line-clamp-3 animate-in fade-in slide-in-from-left duration-1000 delay-200">
+          <p className="max-w-2xl text-lg font-medium text-zinc-300 line-clamp-3 animate-in fade-in slide-in-from-left duration-1000 delay-200">
             {items[currentIndex]?.description}
           </p>
+
+          <div className="flex flex-wrap items-center gap-2 text-xs font-semibold uppercase tracking-[0.25em] text-zinc-300">
+            {'releaseYear' in currentItem && currentItem.releaseYear ? <span>{currentItem.releaseYear}</span> : null}
+            {'startYear' in currentItem && currentItem.startYear ? <span>{currentItem.startYear}</span> : null}
+            <span className="text-red-400">Red Black Edition</span>
+            {currentItem.rating ? <span className="rounded-full border border-red-500/30 bg-red-500/10 px-3 py-1 text-red-100">{currentItem.rating}</span> : null}
+          </div>
 
           <div className="flex flex-wrap items-center gap-4 pt-4 animate-in fade-in slide-in-from-top duration-1000 delay-300">
             <Button 
               size="lg" 
-              className="bg-red-600 hover:bg-red-700 text-white font-black uppercase tracking-widest rounded-none h-14 px-8 shadow-[0_0_20px_rgba(220,38,38,0.3)] transition-all hover:scale-105"
+              className="h-14 px-8 text-white font-black uppercase tracking-widest"
               asChild
             >
               <Link href={`/${'seasons' in items[currentIndex] ? 'series' : 'movies'}/${items[currentIndex].slug}`}>
-                <Play className="mr-2 h-5 w-5 fill-current" /> Initialize Stream
+                <Play className="mr-2 h-5 w-5 fill-current" /> Watch Now
               </Link>
             </Button>
             <Button 
               size="lg" 
               variant="outline"
-              className="border-zinc-700 hover:bg-zinc-800 text-white font-bold uppercase tracking-widest rounded-none h-14 px-8"
+              className="h-14 px-8 font-bold uppercase tracking-widest"
               onClick={handleAddToQueue}
             >
-              <Plus className="mr-2 h-5 w-5" /> Add to Queue
+              <Plus className="mr-2 h-5 w-5" /> Add to Watchlist
             </Button>
           </div>
         </div>
       </div>
 
       {/* Terminal-like Status Info */}
-      <div className="absolute bottom-8 right-8 z-30 hidden lg:block font-mono text-[10px] text-zinc-500 space-y-1">
-        <p>STATUS: OPERATIONAL</p>
-        <p>BUFFER: 100%</p>
+      <div className="absolute bottom-8 right-8 z-30 hidden rounded-2xl border border-white/10 bg-black/55 px-5 py-4 font-mono text-[10px] text-zinc-400 shadow-2xl backdrop-blur-md lg:block">
+        <p>STREAM STATUS: READY</p>
+        <p>SCENES INDEXED: {items.length}</p>
         <p>UPTIME: {Math.floor(process.uptime())}s</p>
-        <p>ENCRYPTION: AES-256</p>
+        <p>THEME: RED / BLACK</p>
       </div>
     </div>
   );

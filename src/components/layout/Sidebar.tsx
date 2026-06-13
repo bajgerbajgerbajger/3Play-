@@ -35,6 +35,14 @@ export function Sidebar() {
   return (
     <aside className="w-full bg-transparent overflow-y-auto custom-scrollbar" suppressHydrationWarning>
       <div className="p-4 space-y-8" suppressHydrationWarning>
+        <div className="red-cinema-panel rounded-[28px] p-5" suppressHydrationWarning>
+          <p className="text-[10px] font-bold uppercase tracking-[0.32em] text-red-400">Now Streaming</p>
+          <h2 className="mt-3 text-2xl font-black tracking-tight text-white">Your cinema control room</h2>
+          <p className="mt-2 text-sm leading-6 text-zinc-400">
+            Jump into uploaded movies, series, and your personal watch activity from one place.
+          </p>
+        </div>
+
         {/* Hlavní Navigace */}
         <div className="space-y-1.5" suppressHydrationWarning>
           {sidebarLinks.map((link) => {
@@ -46,10 +54,10 @@ export function Sidebar() {
                 key={link.href}
                 href={link.href}
                 className={cn(
-                  'group flex items-center gap-3.5 px-4 py-3 rounded-xl text-sm font-semibold transition-all duration-200',
+                  'group flex items-center gap-3.5 rounded-2xl px-4 py-3 text-sm font-semibold transition-all duration-200',
                   isActive
-                    ? 'bg-red-600 text-white shadow-lg shadow-red-600/20'
-                    : 'text-zinc-400 hover:bg-zinc-900 hover:text-white hover:translate-x-1'
+                    ? 'bg-gradient-to-r from-red-700 to-red-500 text-white shadow-lg shadow-red-600/20'
+                    : 'text-zinc-400 hover:bg-red-500/10 hover:text-white hover:translate-x-1'
                 )}
               >
                 <Icon className={cn("h-5 w-5 transition-transform", !isActive && "group-hover:scale-110")} />
@@ -73,10 +81,10 @@ export function Sidebar() {
                 key={link.href}
                 href={link.href}
                 className={cn(
-                  'group flex items-center gap-3.5 px-4 py-3 rounded-xl text-sm font-semibold transition-all duration-200',
+                  'group flex items-center gap-3.5 rounded-2xl px-4 py-3 text-sm font-semibold transition-all duration-200',
                   isActive
-                    ? 'bg-zinc-800 text-white'
-                    : 'text-zinc-400 hover:bg-zinc-900 hover:text-white hover:translate-x-1'
+                    ? 'bg-zinc-900 text-white border border-red-500/20'
+                    : 'text-zinc-400 hover:bg-red-500/10 hover:text-white hover:translate-x-1'
                 )}
               >
                 <Icon className={cn("h-5 w-5 transition-transform", !isActive && "group-hover:scale-110")} />
@@ -96,7 +104,7 @@ export function Sidebar() {
               <Link
                 key={genre}
                 href={`/browse?genre=${genre.toLowerCase()}`}
-                className="group flex items-center gap-3.5 px-4 py-2.5 rounded-xl text-sm font-semibold text-zinc-400 hover:bg-zinc-900 hover:text-white transition-all duration-200 hover:translate-x-1"
+                className="group flex items-center gap-3.5 rounded-2xl px-4 py-2.5 text-sm font-semibold text-zinc-400 transition-all duration-200 hover:translate-x-1 hover:bg-red-500/10 hover:text-white"
               >
                 <span className="w-1.5 h-1.5 rounded-full bg-zinc-700 group-hover:bg-red-500 transition-colors" />
                 {genre}

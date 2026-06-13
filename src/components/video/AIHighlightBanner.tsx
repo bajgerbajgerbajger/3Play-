@@ -65,7 +65,7 @@ export function AIHighlightBanner() {
   if (highlights.length === 0 || !current) return null;
 
   return (
-    <div className="relative h-[85vh] w-full overflow-hidden bg-black group/ai-banner" suppressHydrationWarning>
+    <div className="relative h-[88vh] min-h-[720px] w-full overflow-hidden bg-black group/ai-banner" suppressHydrationWarning>
       {/* Background Video */}
       <div className="absolute inset-0" suppressHydrationWarning>
         <video
@@ -102,8 +102,9 @@ export function AIHighlightBanner() {
         )}
 
         {/* Gradients */}
-        <div className="absolute inset-0 bg-gradient-to-r from-zinc-950 via-zinc-950/40 to-transparent z-10" suppressHydrationWarning />
+        <div className="absolute inset-0 bg-gradient-to-r from-zinc-950 via-zinc-950/45 to-transparent z-10" suppressHydrationWarning />
         <div className="absolute inset-0 bg-gradient-to-t from-zinc-950 via-transparent to-transparent z-10" suppressHydrationWarning />
+        <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_right,rgba(220,38,38,0.24),transparent_32%)] z-10" suppressHydrationWarning />
       </div>
 
       {/* AI Indicator */}
@@ -114,7 +115,7 @@ export function AIHighlightBanner() {
 
       {/* Content */}
       <div className="relative h-full flex flex-col justify-center z-20 px-4 sm:px-6 lg:px-12" suppressHydrationWarning>
-        <div className="max-w-2xl space-y-6" suppressHydrationWarning>
+        <div className="red-cinema-panel max-w-3xl rounded-[32px] p-6 sm:p-8 lg:p-10 space-y-6" suppressHydrationWarning>
           <div className="flex items-center gap-2" suppressHydrationWarning>
             <h1 className="text-4xl sm:text-6xl font-black text-white tracking-tighter drop-shadow-2xl">
               {current.title}
@@ -126,7 +127,7 @@ export function AIHighlightBanner() {
 
           <div className="flex items-center gap-4">
             <Link href={`/watch/${current.id}`}>
-              <Button size="lg" className="bg-white hover:bg-zinc-200 text-black font-bold px-8 h-14 rounded-2xl flex items-center gap-3 transition-transform hover:scale-105 active:scale-95">
+              <Button size="lg" className="h-14 px-8 flex items-center gap-3">
                 <Play className="w-6 h-6 fill-current" />
                 Watch Full Movie
               </Button>
@@ -134,7 +135,7 @@ export function AIHighlightBanner() {
             <Button 
               size="lg" 
               variant="outline" 
-              className="bg-zinc-900/40 border-zinc-700/50 hover:bg-zinc-800/60 text-white font-bold h-14 rounded-2xl flex items-center gap-3 backdrop-blur-md transition-transform hover:scale-105 active:scale-95"
+              className="h-14 flex items-center gap-3"
             >
               <Info className="w-6 h-6" />
               More Info
@@ -147,7 +148,7 @@ export function AIHighlightBanner() {
       <div className="absolute bottom-12 right-12 z-30 flex items-center gap-4">
         <button
           onClick={() => setIsMuted(!isMuted)}
-          className="p-4 bg-zinc-900/40 border border-zinc-700/50 rounded-2xl text-white backdrop-blur-md hover:bg-zinc-800/60 transition-all hover:scale-110 active:scale-90"
+          className="rounded-2xl border border-white/10 bg-zinc-900/50 p-4 text-white backdrop-blur-md transition-all hover:scale-110 hover:bg-zinc-800/60 active:scale-90"
         >
           {isMuted ? <VolumeX className="w-6 h-6" /> : <Volume2 className="w-6 h-6" />}
         </button>

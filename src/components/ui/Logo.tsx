@@ -71,20 +71,21 @@ export function Logo({
 
   // Default: Primary Logo - suppress hydration warning for browser extensions
   return (
-    <div className={cn("flex items-center gap-2 select-none group", className)} suppressHydrationWarning>
-      <div className="relative flex items-center justify-center w-12 h-12 bg-gradient-to-br from-zinc-900 to-black border border-zinc-800 rounded-xl overflow-hidden shadow-2xl group-hover:border-red-600/50 transition-all duration-500">
-        <div className="absolute inset-0 bg-gradient-to-tr from-red-600/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
-        <span className="text-2xl font-black text-white z-10 tracking-tighter">3</span>
-        <div className="ml-1 w-0 h-0 border-t-[8px] border-t-transparent border-l-[14px] border-l-red-600 border-b-[8px] border-b-transparent drop-shadow-[0_0_8px_rgba(220,38,38,0.5)] group-hover:scale-110 transition-transform duration-300" />
+    <div className={cn("flex items-center gap-3 select-none group", className)} suppressHydrationWarning>
+      <div className="relative flex items-center justify-center w-12 h-12 rounded-2xl overflow-hidden border border-red-500/35 bg-[radial-gradient(circle_at_top,#7f1d1d_0%,#111111_38%,#000000_100%)] shadow-[0_10px_28px_rgba(0,0,0,0.55)] transition-all duration-500 group-hover:-translate-y-0.5 group-hover:border-red-400/70 group-hover:shadow-[0_18px_38px_rgba(220,38,38,0.22)]">
+        <div className="absolute inset-0 bg-[linear-gradient(135deg,rgba(239,68,68,0.18),transparent_42%,rgba(255,255,255,0.06))]" />
+        <div className="absolute inset-[1px] rounded-2xl border border-white/6" />
+        <span className="relative z-10 text-[1.7rem] font-black text-white tracking-[-0.08em]">3</span>
+        <div className="relative z-10 ml-1 w-0 h-0 border-t-[8px] border-t-transparent border-l-[14px] border-l-red-500 border-b-[8px] border-b-transparent drop-shadow-[0_0_12px_rgba(220,38,38,0.65)] group-hover:scale-110 transition-transform duration-300" />
       </div>
 
       {showText && (
-        <div className="flex flex-col -space-y-1">
+        <div className="flex flex-col">
           <span className="text-xl font-black text-white tracking-tight leading-none">
             3PLAY
           </span>
-          <span className="text-[10px] font-bold text-red-600 tracking-[0.2em] leading-none uppercase opacity-80">
-            Infrastructure
+          <span className="text-[10px] font-bold text-red-400 tracking-[0.28em] leading-none uppercase opacity-90">
+            Cinema Stream
           </span>
         </div>
       )}
