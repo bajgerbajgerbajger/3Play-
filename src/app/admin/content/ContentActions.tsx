@@ -40,18 +40,27 @@ export function ContentActions({ id, type, title, slug }: ContentActionsProps) {
   const [isAnalyzing, setIsAnalyzing] = useState(false);
 
   const handleAIAnalyze = async () => {
+    if (type !== 'movie') {
+      toast.info('AI scene analysis is currently available for movies and episode-level media only.');
+      return;
+    }
+
     setIsAnalyzing(true);
     toast.info(`AI is analyzing "${title}" for exciting scenes...`);
     
     try {
       await axios.post('/api/admin/ai/analyze', {
         contentId: id,
-        type: type === 'movie' ? 'movie' : 'episode' // For now assuming it's a movie or we'd need to handle series differently
+        type: 'movie'
       });
       toast.success(`AI Analysis complete for ${title}!`);
       router.refresh();
     } catch (error: unknown) {
-      const message = error instanceof Error ? error.message : 'Analysis failed';
+      const message = axios.isAxiosError(error)
+        ? error.response?.data?.error || error.message
+        : error instanceof Error
+          ? error.message
+          : 'Analysis failed';
       toast.error(`AI Analysis failed: ${message}`);
     } finally {
       setIsAnalyzing(false);

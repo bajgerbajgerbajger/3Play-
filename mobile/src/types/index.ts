@@ -91,3 +91,13 @@ export interface ApiResponse<T> {
   data?: T;
   error?: string;
 }
+
+export interface PlayerMedia {
+  id: string;
+  kind: 'movie' | 'episode';
+  title: string;
+  subtitle?: string | null;
+  artworkUrl: string | null;
+  videoUrl: string | null;
+  duration: number;
+}

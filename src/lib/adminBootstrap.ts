@@ -12,15 +12,6 @@ export async function ensureAdminUser(prisma: PrismaClient) {
   const cfg = getAdminConfig();
 
   if (!cfg) {
-    const email = 'admin@3play.com';
-    const password = 'admin123';
-    const hashed = await bcrypt.hash(password, 12);
-
-    await prisma.user.upsert({
-      where: { email },
-      update: { password: hashed, role: 'ADMIN' },
-      create: { email, name: 'Admin User', password: hashed, role: 'ADMIN' },
-    });
     return;
   }
 

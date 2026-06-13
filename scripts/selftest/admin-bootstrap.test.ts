@@ -1,5 +1,4 @@
 import assert from 'node:assert/strict';
-import { compare } from 'bcryptjs';
 import { db } from '../../src/lib/db';
 import { ensureAdminUser } from '../../src/lib/adminBootstrap';
 
@@ -11,11 +10,8 @@ async function main() {
 
   await ensureAdminUser(db);
 
-  const user = await db.user.findUnique({ where: { email: 'admin@3play.com' } });
-  assert.ok(user, 'Default admin user was not created');
-  assert.equal(user.role, 'ADMIN');
-  assert.ok(user.password, 'Password missing');
-  assert.ok(await compare('admin123', user.password), 'Default password mismatch');
+  const userCount = await db.user.count();
+  assert.equal(userCount, 0, 'No admin should be created when admin env vars are missing');
 
   await db.$disconnect();
 }
@@ -24,4 +20,3 @@ main().catch((e) => {
   console.error(e);
   process.exit(1);
 });
-

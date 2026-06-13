@@ -11,11 +11,11 @@ const prismaClientSingleton = () => {
   const filename = process.env.NODE_ENV === 'production' ? 'prod.db' : 'dev.db';
   const prodDbPath = path.resolve(process.cwd(), 'prisma', 'prod.db');
   const devDbPath = path.resolve(process.cwd(), 'prisma', 'dev.db');
-  const defaultDbPath =
+  const defaultDbUrl =
     process.env.NODE_ENV === 'production' && !fs.existsSync(prodDbPath) && fs.existsSync(devDbPath)
-      ? devDbPath
-      : path.resolve(process.cwd(), 'prisma', filename);
-  const url = process.env.DATABASE_URL ?? `file:${defaultDbPath}`;
+      ? 'file:./prisma/dev.db'
+      : `file:./prisma/${filename}`;
+  const url = process.env.DATABASE_URL ?? defaultDbUrl;
   const adapter = new PrismaBetterSqlite3({ url });
   return new PrismaClient({ adapter });
 };
