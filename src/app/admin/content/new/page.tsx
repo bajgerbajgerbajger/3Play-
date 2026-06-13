@@ -339,6 +339,7 @@ export default function NewContentPage() {
         title: formData.title,
         genre: formData.genreIds.join(', '),
         type: type,
+        field,
         videoUrl: formData.videoUrl,
         mode: formData.videoUrl ? 'screenshot' : 'prompt',
       });

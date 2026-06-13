@@ -1,17 +1,22 @@
 import { authOptions } from '@/lib/auth';
 import { db } from '@/lib/db';
+import { getMobileSession } from '@/lib/mobileAuth';
 import { getServerSession } from 'next-auth/next';
 import { NextRequest, NextResponse } from 'next/server';
 
 export async function POST(req: NextRequest) {
   try {
     const session = await getServerSession(authOptions);
-    if (!session?.user?.email) {
+    const mobileSession = session ? null : await getMobileSession();
+    const userId = session?.user?.id || mobileSession?.user?.id;
+    const userEmail = session?.user?.email || mobileSession?.user?.email;
+
+    if (!userId && !userEmail) {
       return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
     }
 
     const user = await db.user.findUnique({
-      where: { email: session.user.email },
+      where: userId ? { id: userId } : { email: userEmail! },
     });
 
     if (!user) {

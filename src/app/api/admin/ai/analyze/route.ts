@@ -1,20 +1,22 @@
 import { NextResponse } from 'next/server';
-import { getServerSession } from 'next-auth';
-import { authOptions } from '@/lib/auth';
+import { assertAdmin } from '@/lib/adminAuth';
 import { analyzeContentForHighlights } from '@/lib/aiEngine';
 
 export async function POST(req: Request) {
   try {
-    const session = await getServerSession(authOptions);
-
-    if (!session || session.user.role !== 'ADMIN') {
-      return new NextResponse('Unauthorized', { status: 401 });
+    const unauthorized = await assertAdmin();
+    if (unauthorized) {
+      return unauthorized;
     }
 
     const { contentId, type } = await req.json();
 
     if (!contentId || !type) {
       return new NextResponse('Missing contentId or type', { status: 400 });
+    }
+
+    if (type !== 'movie' && type !== 'episode') {
+      return new NextResponse('Invalid content type', { status: 400 });
     }
 
     const highlights = await analyzeContentForHighlights(contentId, type);

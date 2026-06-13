@@ -10,7 +10,10 @@ export async function getMobileSession() {
   }
 
   const token = authHeader.split(' ')[1];
-  const secret = process.env.NEXTAUTH_SECRET || 'fallback-secret';
+  const secret = process.env.NEXTAUTH_SECRET;
+  if (!secret) {
+    return null;
+  }
 
   try {
     const decoded = jwt.verify(token, secret) as {

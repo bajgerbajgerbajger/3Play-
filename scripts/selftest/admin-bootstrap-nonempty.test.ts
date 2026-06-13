@@ -1,5 +1,4 @@
 import assert from 'node:assert/strict';
-import { compare } from 'bcryptjs';
 import { db } from '../../src/lib/db';
 import { ensureAdminUser } from '../../src/lib/adminBootstrap';
 
@@ -21,10 +20,12 @@ async function main() {
   await ensureAdminUser(db);
 
   const admin = await db.user.findUnique({ where: { email: 'admin@3play.com' } });
-  assert.ok(admin, 'Default admin user was not created on non-empty DB');
-  assert.equal(admin.role, 'ADMIN');
-  assert.ok(admin.password);
-  assert.ok(await compare('admin123', admin.password), 'Default password mismatch');
+  assert.equal(admin, null, 'No fallback admin should be created when env vars are missing');
+
+  const users = await db.user.findMany({ orderBy: { email: 'asc' } });
+  assert.equal(users.length, 1, 'Existing users should remain untouched');
+  assert.equal(users[0]?.email, 'user@example.com');
+  assert.equal(users[0]?.role, 'USER');
 
   await db.$disconnect();
 }
@@ -33,4 +34,3 @@ main().catch((e) => {
   console.error(e);
   process.exit(1);
 });
-

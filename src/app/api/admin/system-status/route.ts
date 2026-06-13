@@ -1,16 +1,17 @@
 import { NextResponse } from 'next/server';
-import { getServerSession } from 'next-auth';
-import { authOptions } from '@/lib/auth';
+import { assertAdmin } from '@/lib/adminAuth';
 import { updateSystemStatus, addUpdateLog, clearUpdateLogs } from '@/lib/systemStatus';
 
 export async function POST(req: Request) {
   try {
-    const session = await getServerSession(authOptions);
     const secret = req.headers.get('x-update-secret');
-    const isCI = secret === process.env.UPDATE_SECRET;
+    const isCI = Boolean(secret) && secret === process.env.UPDATE_SECRET;
 
-    if (!isCI && (!session || session.user.role !== 'ADMIN')) {
-      return new NextResponse('Unauthorized', { status: 401 });
+    if (!isCI) {
+      const unauthorized = await assertAdmin();
+      if (unauthorized) {
+        return unauthorized;
+      }
     }
 
     const body = await req.json();
